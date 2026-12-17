@@ -34,7 +34,13 @@
     var title = document.createElement('a');
     title.className = 'work__title';
     title.href = post.url;
+    title.target = '_blank';
+    title.rel = 'noopener noreferrer';
     title.textContent = post.title;
+    var note = document.createElement('span');
+    note.className = 'visually-hidden';
+    note.textContent = ' (opens in a new tab)';
+    title.appendChild(note);
     body.appendChild(title);
     li.appendChild(meta);
     li.appendChild(body);

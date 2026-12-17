@@ -24,6 +24,7 @@ Source for Nirmal Ghimire's academic website. Plain HTML, CSS, and a little Java
 | `404.html` | Shown for addresses that do not exist |
 | `.nojekyll` | Tells GitHub Pages to publish the files as they are |
 | `CNAME` | The site's custom domain |
+| `robots.txt`, `sitemap.xml` | Tell search engines they may read the site and list its pages |
 
 ## Status
 
@@ -38,6 +39,11 @@ Moved here from ChatGPT Sites in December 2026. The `CNAME` file tells GitHub Pa
 - **Newspaper columns:** `newspaper/index.html`.
 - **Resource pages:** each box, step, or phase is a link (`href="#name"`) paired with a section that has the same `id`.
 - **Colors and fonts:** the first block of `css/home.css`.
+
+## Conventions
+
+- Links to other websites open in a new tab: `target="_blank" rel="noopener noreferrer"`, followed by a hidden "(opens in a new tab)" note for screen readers. Links between this site's own pages open in the same tab.
+- When a page is added, add its address to `sitemap.xml`.
 
 ## Content to recheck
 
