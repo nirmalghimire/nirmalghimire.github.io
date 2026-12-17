@@ -1,5 +1,5 @@
 /* Nirmal Ghimire — homepage behavior
-   1. Filter buttons for the "Recent work" list.
+   1. Filter buttons for the "Recent work" list, when the page has them.
    2. Optional: show the newest posts from the Blogger feed in place of the blog items written in the page.
    The page is complete without this file; it only adds the two behaviors above. */
 
@@ -9,9 +9,9 @@
   var list = document.querySelector('[data-work-list]');
   var filterGroup = document.querySelector('.filters');
   var status = document.querySelector('[data-work-status]');
-  if (!list || !filterGroup) return;
+  if (!list) return;
 
-  var buttons = Array.prototype.slice.call(filterGroup.querySelectorAll('button[data-filter]'));
+  var buttons = filterGroup ? Array.prototype.slice.call(filterGroup.querySelectorAll('button[data-filter]')) : [];
   var current = 'all';
 
   function items() {
@@ -42,7 +42,7 @@
     });
   });
 
-  filterGroup.hidden = false;
+  if (filterGroup) filterGroup.hidden = false;
   applyFilter(false);
 
   /* ---------- Newest blog posts from Blogger ---------- */

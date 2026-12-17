@@ -12,15 +12,18 @@ Source for Nirmal Ghimire's academic website. Plain HTML, CSS, and a little Java
 | `teaching/` | Teaching statement, course resources, courses, teaching experience |
 | `blog/` | Blog post list (refreshes from the Blogger feed) |
 | `newspaper/` | Newspaper columns |
+| `gallery/` | Photo slideshow |
+| `about/` | Short introduction, background, recognition, contact links |
 | `resources/legal-foundations/` | Course resource: U.S. statutes and court cases on English learner education |
 | `resources/sla-theories/` | Course resource: phases of second language acquisition theory |
 | `resources/program-models/` | Course resource: program models for multilingual learners in North Carolina |
 | `css/home.css` | Colors, fonts, homepage layout (every page loads it) |
 | `css/resources.css` | Layout for every page other than the homepage |
-| `js/home.js` | Homepage filter buttons and newest-blog-posts loader |
+| `js/home.js` | Homepage: newest blog post from the Blogger feed |
+| `js/gallery.js` | Gallery slideshow |
 | `js/blog.js` | Blog page: newest posts from the Blogger feed |
 | `js/resources.js` | Explorers on the course resource pages |
-| `images/` | Images |
+| `images/` | Images. `images/gallery/` holds the gallery photos, `images/gallery/thumbs/` their thumbnails |
 | `404.html` | Shown for addresses that do not exist |
 | `.nojekyll` | Tells GitHub Pages to publish the files as they are |
 | `CNAME` | The site's custom domain |
@@ -32,9 +35,11 @@ Moved here from ChatGPT Sites in December 2026. The `CNAME` file tells GitHub Pa
 
 ## Updating
 
-- **New publication:** add an `<li class="entry">` block to `publications/index.html`, and a `<li class="work__item">` block to the homepage "Recent work" list in `index.html`.
+- **New publication:** add an `<li class="entry">` block to `publications/index.html`. The homepage "Recent work" list in `index.html` is a short selection of five items; swap one out only when the new work should be featured.
 - **New grant or talk:** edit the lists in `research/index.html`.
-- **Courses:** `teaching/index.html` and the course list in `index.html`.
+- **Courses:** `teaching/index.html`.
+- **Background and recognition:** `about/index.html`.
+- **Gallery photo:** save the photo (longest side about 1600 pixels, location data removed) in `images/gallery/` and a small copy in `images/gallery/thumbs/`, then add one `<li class="slide">` and one matching `<button class="thumb">` to `gallery/index.html`, in the same position in both lists.
 - **Blog posts:** nothing to do. The homepage and blog page read the Blogger feed. The lists written in the pages are the fallback.
 - **Newspaper columns:** `newspaper/index.html`.
 - **Resource pages:** each box, step, or phase is a link (`href="#name"`) paired with a section that has the same `id`.
@@ -44,6 +49,7 @@ Moved here from ChatGPT Sites in December 2026. The `CNAME` file tells GitHub Pa
 
 - Links to other websites open in a new tab: `target="_blank" rel="noopener noreferrer"`, followed by a hidden "(opens in a new tab)" note for screen readers. Links between this site's own pages open in the same tab.
 - When a page is added, add its address to `sitemap.xml`.
+- Photos are public. Before adding one, remove location data and cover anything scannable or private (badge codes, screens, documents).
 
 ## Content to recheck
 

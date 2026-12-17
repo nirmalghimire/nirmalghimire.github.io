@@ -61,6 +61,8 @@
       <a href="teaching/">Teaching</a>
       <a href="blog/">Blog</a>
       <a href="newspaper/">Newspaper columns</a>
+      <a href="gallery/">Gallery</a>
+      <a href="about/">About</a>
     </nav>
 
     <div class="contact">
@@ -88,25 +90,14 @@
       <a class="button" href="research/">Read the full research statement</a>
     </section>
 
-    <!-- Recent work.
-         To add an item, copy one <li class="work__item"> block and edit it.
-         data-kind is one of: research, blog, columns. Keep research first, then blog, then columns.
-         The first item shown is set larger automatically. -->
+    <!-- Recent work: a short selection. The full lists are on the Publications, Research, Blog and Newspaper pages.
+         To change an item, edit one <li class="work__item"> block. The first item is set larger automatically. -->
     <section class="work" aria-labelledby="recent">
       <h2 class="section-title" id="recent">Recent work</h2>
-      <p class="work__note">Peer-reviewed research first, then talks and grants, plain-language writing, and newspaper columns.</p>
 
-      <div class="filters" role="group" aria-label="Show" hidden>
-        <button type="button" data-filter="all" aria-pressed="true">Everything</button>
-        <button type="button" data-filter="research" aria-pressed="false">Research</button>
-        <button type="button" data-filter="blog" aria-pressed="false">Plain-language blog</button>
-        <button type="button" data-filter="columns" aria-pressed="false">Newspaper columns</button>
-      </div>
-      <p class="visually-hidden" role="status" data-work-status></p>
-
-      <!-- data-blog-feed: the newest posts from this Blogger feed replace the two blog items below when the page loads.
-           Remove the data-blog-feed attribute to turn that off and keep the items as written. -->
-      <ol class="work__list" data-work-list data-blog-feed="https://ghimirenirmal.blogspot.com/feeds/posts/default" data-blog-count="2">
+      <!-- data-blog-feed: the newest post from this Blogger feed replaces the blog item below when the page loads.
+           Remove the data-blog-feed attribute to turn that off and keep the item as written. -->
+      <ol class="work__list" data-work-list data-blog-feed="https://ghimirenirmal.blogspot.com/feeds/posts/default" data-blog-count="1">
 
         <li class="work__item is-lead" data-kind="research">
           <div class="work__meta">2026<br><i>Article</i></div>
@@ -125,22 +116,6 @@
         </li>
 
         <li class="work__item" data-kind="research">
-          <div class="work__meta">2026<br><i>Article</i></div>
-          <div class="work__body">
-            <a class="work__title" href="https://doi.org/10.1016/j.ssaho.2026.102518" target="_blank" rel="noopener noreferrer">Beyond Boolean: A dual-model framework for organizing English learner research literature<span class="visually-hidden"> (opens in a new tab)</span></a>
-            <span class="work__venue">Ghimire, Social Sciences &amp; Humanities Open, 13</span>
-          </div>
-        </li>
-
-        <li class="work__item" data-kind="research">
-          <div class="work__meta">2026<br><i>Article</i></div>
-          <div class="work__body">
-            <a class="work__title" href="https://doi.org/10.1080/15348431.2026.2759857" target="_blank" rel="noopener noreferrer">Helping newcomer Latinos adapt to schools in the United States: An exploration of mental health services integrated into a suburban high school<span class="visually-hidden"> (opens in a new tab)</span></a>
-            <span class="work__venue">Pappamihiel &amp; Ghimire, Journal of Latinos and Education</span>
-          </div>
-        </li>
-
-        <li class="work__item" data-kind="research">
           <div class="work__meta">2025<br><i>Article</i></div>
           <div class="work__body">
             <a class="work__title" href="https://doi.org/10.1186/s40536-025-00240-3" target="_blank" rel="noopener noreferrer">Evaluating the predictive power of metacognitive reading strategies across diverse educational contexts<span class="visually-hidden"> (opens in a new tab)</span></a>
@@ -153,38 +128,10 @@
         </li>
 
         <li class="work__item" data-kind="research">
-          <div class="work__meta">2025<br><i>Article</i></div>
-          <div class="work__body">
-            <a class="work__title" href="https://doi.org/10.1080/02702711.2024.2432882" target="_blank" rel="noopener noreferrer">Mapping connections across layers: Interrelationships between key factors and 15-year-old’s reading scores<span class="visually-hidden"> (opens in a new tab)</span></a>
-            <span class="work__venue">Ghimire &amp; Mokhtari, Reading Psychology, 46(2)</span>
-            <p class="work__pair">
-              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 2v7a3 3 0 0 0 3 3h9M12 9l3 3-3 3"/></svg>
-              <span>Plain-language version: <a href="https://ghimirenirmal.blogspot.com/2025/08/reading-success-what-really-matters-for.html" target="_blank" rel="noopener noreferrer">Reading Success: What Really Matters for Teens?<span class="visually-hidden"> (opens in a new tab)</span></a> <span class="work__pair-date">(Aug 2, 2025)</span></span>
-            </p>
-          </div>
-        </li>
-
-        <li class="work__item" data-kind="research">
-          <div class="work__meta">April 2027<br><i>Upcoming talk</i></div>
-          <div class="work__body">
-            <a class="work__title" href="research/">Unmasking pandemic reading loss: The importance of socioeconomic composition in cross system comparisons</a>
-            <span class="work__venue">Ghimire &amp; Mokhtari, AERA 2027 Annual Meeting, Toronto</span>
-          </div>
-        </li>
-
-        <li class="work__item" data-kind="research">
           <div class="work__meta">Nov 2026<br><i>Grant</i></div>
           <div class="work__body">
             <a class="work__title" href="research/">Validating frontier AI for scientific evidence synthesis across multilingual education research</a>
             <span class="work__venue">Principal investigator, UNC System Office AI Research Opportunity</span>
-          </div>
-        </li>
-
-        <li class="work__item" data-kind="research">
-          <div class="work__meta">July 2026<br><i>Invited talk</i></div>
-          <div class="work__body">
-            <a class="work__title" href="research/">Scaffolding, not outsourcing: Using AI to enhance metacognitive reading comprehension across disciplines</a>
-            <span class="work__venue">Mokhtari &amp; Ghimire, ISTE+ASCD expert webinar series, 675 attendees</span>
           </div>
         </li>
 
@@ -196,90 +143,48 @@
           </div>
         </li>
 
-        <li class="work__item" data-kind="blog">
-          <div class="work__meta">Jul 12, 2025<br><i>Blog</i></div>
-          <div class="work__body">
-            <a class="work__title" href="https://ghimirenirmal.blogspot.com/2025/07/closing-gap-new-research-confirms.html" target="_blank" rel="noopener noreferrer">Closing the Gap: New Research Confirms Specialized Teacher Training Helps English Learners Succeed<span class="visually-hidden"> (opens in a new tab)</span></a>
-            <span class="work__venue">Blog post</span>
-          </div>
-        </li>
-
-        <li class="work__item" data-kind="columns">
-          <div class="work__meta">Oct 25, 2023<br><i>Column</i></div>
-          <div class="work__body">
-            <a class="work__title" href="https://english.ratopati.com/story/31110" target="_blank" rel="noopener noreferrer">Education matters: Data-driven decision making in Nepal’s education reform<span class="visually-hidden"> (opens in a new tab)</span></a>
-            <span class="work__venue">Ratopati English</span>
-          </div>
-        </li>
-
-        <li class="work__item" data-kind="columns">
-          <div class="work__meta">Oct 9, 2023<br><i>Column</i></div>
-          <div class="work__body">
-            <a class="work__title" href="https://english.ratopati.com/story/31018" target="_blank" rel="noopener noreferrer">Education matters: From theory to practice<span class="visually-hidden"> (opens in a new tab)</span></a>
-            <span class="work__venue">Ratopati English</span>
-          </div>
-        </li>
-
       </ol>
 
-      <p class="work__more">See the full list of journal articles and book chapters in <a href="publications/">Publications</a>, more posts on the <a href="https://ghimirenirmal.blogspot.com/" target="_blank" rel="noopener noreferrer">blog<span class="visually-hidden"> (opens in a new tab)</span></a>, and my <a href="newspaper/">newspaper columns</a> on education in Nepal.</p>
+      <div class="work__actions">
+        <a class="button" href="publications/">See all publications</a>
+        <a href="research/">Grants and presentations</a>
+        <a href="blog/">Blog</a>
+        <a href="newspaper/">Newspaper columns</a>
+      </div>
     </section>
+
+    <figure class="band">
+      <a class="band__link" href="gallery/">
+        <img class="band__img" src="images/gallery/research-celebration-colleagues-2.jpg" width="1600" height="1066" loading="lazy" alt="Nirmal Ghimire standing with three colleagues in a ballroom.">
+      </a>
+      <figcaption>With colleagues at the UNCW Research Celebration, September 2025. <a href="gallery/">See the gallery</a></figcaption>
+    </figure>
 
     <section class="teaching" aria-labelledby="teach">
       <h2 class="section-title section-title--small" id="teach">Teaching and mentoring</h2>
       <p class="teaching__text">I view teaching as the development of students’ capacity to make informed, independent, and defensible decisions. As a teacher educator, I help students connect theoretical knowledge with instructional practice, examine evidence critically, and respond to the linguistic, cultural, and academic diversity of their classrooms.</p>
       <a class="button" href="teaching/">Read the full teaching statement</a>
 
-      <h3 class="courses__title" id="courses">Courses at UNCW</h3>
-      <ul class="courses" aria-labelledby="courses">
-        <li class="course">
-          <div class="course__names"><span class="course__num">TSL 423</span> Second Language Acquisition<br><span class="course__num">TSL 516</span> Second Language Acquisition Research and Theory</div>
-          <div class="course__desc">How first and second languages are learned, and what theory and research mean for teaching multilingual learners.<span class="course__links">Course resource: <a href="resources/sla-theories/">SLA theories</a></span></div>
-        </li>
-        <li class="course">
-          <div class="course__names"><span class="course__num">TSL 265</span> Culture, Advocacy and Policy for ESL Teachers<br><span class="course__num">TSL 511</span> ESL Issues: Culture, Policy and Advocacy</div>
-          <div class="course__desc">The cultural, legal, and policy contexts of teaching multilingual learners, with a field placement and an advocacy project.<span class="course__links">Course resources: <a href="resources/legal-foundations/">Legal foundations</a> and <a href="resources/program-models/">Program models</a></span></div>
-        </li>
-        <li class="course">
-          <div class="course__names"><span class="course__num">TSL 312</span> English Grammar for Teachers<br><span class="course__num">TSL 519</span> Pedagogical Grammar for Teachers</div>
-          <div class="course__desc">Analyzing English grammar in order to design, teach, and assess language instruction.</div>
-        </li>
-        <li class="course">
-          <div class="course__names"><span class="course__num">TSL 417</span> Second Language Methods</div>
-          <div class="course__desc">Planning and teaching lessons for multilingual learners, with a field experience in schools.</div>
-        </li>
-        <li class="course">
-          <div class="course__names"><span class="course__num">TSL 326</span> Applied Linguistics for ESL</div>
-          <div class="course__desc">The sounds, structure, and social use of language, applied to teaching multilingual learners.</div>
-        </li>
-        <li class="course">
-          <div class="course__names"><span class="course__num">TSL 537</span> Linguistics for Teachers</div>
-          <div class="course__desc">How spoken and written American English is structured and analyzed, with attention to the language students bring to class.</div>
-        </li>
+      <h3 class="courses__title" id="resources">Interactive course resources</h3>
+      <ul class="tiles" aria-labelledby="resources">
+        <li><a class="tile" href="resources/sla-theories/">
+          <span class="tile__name">Second language acquisition theory</span>
+          <span class="tile__line">Six phases of theory and the key tenets of each.</span>
+          <span class="tile__for">TSL 423 and TSL 516</span>
+        </a></li>
+        <li><a class="tile" href="resources/legal-foundations/">
+          <span class="tile__name">Legal foundations of ESL teaching</span>
+          <span class="tile__line">The U.S. statutes and court cases that guide the teaching of English learners.</span>
+          <span class="tile__for">TSL 265 and TSL 511</span>
+        </a></li>
+        <li><a class="tile" href="resources/program-models/">
+          <span class="tile__name">Program models in North Carolina</span>
+          <span class="tile__line">What the state authorizes, what districts build, and what every model must deliver.</span>
+          <span class="tile__for">TSL 265 and TSL 511</span>
+        </a></li>
       </ul>
-      <p class="courses__more">More details are on the <a href="teaching/">Teaching</a> page.</p>
+      <p class="courses__more">Courses and the full statement are on the <a href="teaching/">Teaching</a> page.</p>
     </section>
-
-    <div class="facts">
-      <section class="facts__col" aria-labelledby="bg">
-        <h2 class="section-title section-title--small" id="bg">Background</h2>
-        <ul class="facts__list">
-          <li>Postdoctoral Research Fellow in Literacy Education and Associate Director, K–16 Literacy Center, University of Texas at Tyler <span class="year">(2022–2024)</span></li>
-          <li>MicroMasters Program Certificate in Statistics and Data Science, MITx <span class="year">(2023)</span></li>
-          <li>Ph.D. in Education, TESOL and teacher education, University of Central Florida <span class="year">(2020)</span></li>
-          <li>Graduate Certificate in Advanced Quantitative Methodologies in Educational and Human Sciences, University of Central Florida <span class="year">(2019)</span></li>
-          <li>M.A. in English, Tribhuvan University, Nepal <span class="year">(2009)</span></li>
-        </ul>
-      </section>
-      <section class="facts__col" aria-labelledby="rec">
-        <h2 class="section-title section-title--small" id="rec">Recognition</h2>
-        <ul class="facts__list">
-          <li>Robert E. Tyndall Professional Promise Award, Watson College of Education, UNCW <span class="year">(2026)</span></li>
-          <li>Recognized among the Watson College of Education’s top scholars publishing in peer-reviewed journals, UNCW Research Celebration <span class="year">(FY2025)</span></li>
-          <li>Recognized by graduating students for making a difference in their lives, UNCW Division of Student Affairs <span class="year">(Fall 2025)</span></li>
-        </ul>
-      </section>
-    </div>
 
     <footer class="site-footer">
       <span>© 2026 Nirmal Ghimire</span>
