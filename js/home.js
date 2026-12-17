@@ -1,7 +1,8 @@
 /* Nirmal Ghimire — homepage behavior
    1. Filter buttons for the "Recent work" list, when the page has them.
    2. Optional: show the newest posts from the Blogger feed in place of the blog items written in the page.
-   The page is complete without this file; it only adds the two behaviors above. */
+   3. Gallery preview: the photos change in a loop.
+   The page is complete without this file; it only adds the behaviors above. */
 
 (function () {
   'use strict';
@@ -141,4 +142,70 @@
   script.async = true;
   script.onerror = function () { delete window[callbackName]; };   // feed unreachable: keep the page as written
   document.head.appendChild(script);
+})();
+
+/* ---------- Gallery preview: photos change in a loop ---------- */
+
+(function () {
+  'use strict';
+
+  var frame = document.querySelector('[data-rotate]');
+  if (!frame) return;
+  var link = frame.querySelector('.glimpse__photo');
+  var shown = link && link.querySelector('img');
+  var toggle = frame.querySelector('[data-rotate-toggle]');
+  if (!shown) return;
+
+  var photos = [{ src: shown.getAttribute('src'), alt: shown.getAttribute('alt') }];
+  Array.prototype.forEach.call(frame.querySelectorAll('[data-rotate-list] li'), function (li) {
+    var src = li.getAttribute('data-src');
+    if (src) photos.push({ src: src, alt: li.getAttribute('data-alt') || '' });
+  });
+  if (photos.length < 2) return;
+
+  var SECONDS = 4;          // how long each photo stays
+  var index = 0;
+  var timer = null;
+  var hovering = false;
+  var stopped = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  // Load the next photo first, then fade it in over the current one.
+  function advance() {
+    var next = photos[(index + 1) % photos.length];
+    var img = new Image();
+    img.onload = function () {
+      if (timer === null) return;                 // paused while the photo was loading
+      img.alt = next.alt;
+      img.width = 300;
+      img.height = 200;
+      img.className = 'is-out';
+      link.appendChild(img);
+      void img.offsetWidth;                       // let the browser register the starting state
+      img.className = '';
+      var old = shown;
+      shown = img;
+      index = (index + 1) % photos.length;
+      window.setTimeout(function () { if (old.parentNode) old.parentNode.removeChild(old); }, 800);
+    };
+    img.onerror = function () { index = (index + 1) % photos.length; };   // skip a photo that will not load
+    img.src = next.src;
+  }
+
+  function update() {
+    var run = !stopped && !hovering && !document.hidden;
+    if (run && timer === null) timer = window.setInterval(advance, SECONDS * 1000);
+    if (!run && timer !== null) { window.clearInterval(timer); timer = null; }
+    if (toggle) toggle.textContent = stopped ? 'Play photos' : 'Pause photos';
+  }
+
+  frame.addEventListener('mouseenter', function () { hovering = true; update(); });
+  frame.addEventListener('mouseleave', function () { hovering = false; update(); });
+  frame.addEventListener('focusin', function () { hovering = true; update(); });
+  frame.addEventListener('focusout', function () { hovering = false; update(); });
+  document.addEventListener('visibilitychange', update);
+  if (toggle) {
+    toggle.hidden = false;
+    toggle.addEventListener('click', function () { stopped = !stopped; update(); });
+  }
+  update();
 })();

@@ -44,11 +44,14 @@ Moved here from ChatGPT Sites in December 2026. The `CNAME` file tells GitHub Pa
 - **Newspaper columns:** `newspaper/index.html`.
 - **Resource pages:** each box, step, or phase is a link (`href="#name"`) paired with a section that has the same `id`.
 - **Colors and fonts:** the first block of `css/home.css`.
+- **Homepage photos:** the photos in the Gallery section of `index.html` change in a loop. Each is a 720 by 480 picture in `images/home/`, listed in the `<ul hidden data-rotate-list>` block.
+- **Homepage legal timeline** (side column, wide screens only): the `<aside class="rail">` block near the end of `index.html`. Its wording comes from `resources/legal-foundations/`; change both together.
 
 ## Conventions
 
 - Links to other websites open in a new tab: `target="_blank" rel="noopener noreferrer"`, followed by a hidden "(opens in a new tab)" note for screen readers. Links between this site's own pages open in the same tab.
 - When a page is added, add its address to `sitemap.xml`.
+- Style and script addresses end in a version tag, for example `css/home.css?v=20261217b`. After changing a CSS or JS file, change the tag on every page (search for `?v=`), so returning visitors get the new file instead of a saved copy.
 - Photos are public. Before adding one, remove location data and cover anything scannable or private (badge codes, screens, documents).
 
 ## Content to recheck

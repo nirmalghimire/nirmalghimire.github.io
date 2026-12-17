@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&family=Noto+Serif+Devanagari:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/home.css">
-<script src="js/home.js" defer></script>
+<link rel="stylesheet" href="css/home.css?v=20261217b">
+<script src="js/home.js?v=20261217b" defer></script>
 
 <script type="application/ld+json">
 {
@@ -65,26 +65,26 @@
       <a href="about/">About</a>
     </nav>
 
-    <div class="contact">
-      <a class="contact__email" href="mailto:ghimire.nirmal.2024@gmail.com">ghimire.nirmal.2024@gmail.com</a>
-      <div class="contact__links">
-        <a href="https://scholars.uncw.edu/display/ghimiren" target="_blank" rel="noopener noreferrer">UNCW Scholars<span class="visually-hidden"> (opens in a new tab)</span></a>
-        <a href="https://orcid.org/0000-0002-2032-1624" target="_blank" rel="noopener noreferrer">ORCID<span class="visually-hidden"> (opens in a new tab)</span></a>
-        <a href="https://www.linkedin.com/in/nirmal-ghimire-5b96a034/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
-        <a href="https://github.com/nirmalghimire" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
-        <a href="https://www.rpubs.com/nirmal/" target="_blank" rel="noopener noreferrer">RPubs<span class="visually-hidden"> (opens in a new tab)</span></a>
-        <a href="https://ghimirenirmal.blogspot.com/" target="_blank" rel="noopener noreferrer">Blogger<span class="visually-hidden"> (opens in a new tab)</span></a>
-        <!-- To add X, put your profile address in the next line and remove the comment marks around it:
-        <a href="https://x.com/YOUR-HANDLE" target="_blank" rel="noopener noreferrer">X<span class="visually-hidden"> (opens in a new tab)</span></a>
+    <nav class="profiles" aria-label="Profiles">
+      <ul>
+        <li><a href="https://scholars.uncw.edu/display/ghimiren" target="_blank" rel="noopener noreferrer">UNCW Scholars<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><a href="https://orcid.org/0000-0002-2032-1624" target="_blank" rel="noopener noreferrer">ORCID<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.linkedin.com/in/nirmal-ghimire-5b96a034/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><a href="https://github.com/nirmalghimire" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.rpubs.com/nirmal/" target="_blank" rel="noopener noreferrer">RPubs<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><a href="https://ghimirenirmal.blogspot.com/" target="_blank" rel="noopener noreferrer">Blogger<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <!-- To add X, copy the next line out of this comment and put in your profile address:
+        <li><a href="https://x.com/YOUR-HANDLE" target="_blank" rel="noopener noreferrer">X<span class="visually-hidden"> (opens in a new tab)</span></a></li>
         -->
-      </div>
-    </div>
+      </ul>
+    </nav>
   </header>
 
   <!-- ============ Main column ============ -->
   <main id="main">
 
-    <section class="lead" aria-label="Research">
+    <section class="lead" aria-labelledby="focus">
+      <h2 class="section-title" id="focus">Research</h2>
       <p class="lead__question">How do learners develop the capacity to evaluate information independently when technologies increasingly perform that evaluation on their behalf?</p>
       <p class="lead__text">This question guides my research at the intersection of literacy education, artificial intelligence, and quantitative educational methodology.</p>
       <a class="button" href="research/">Read the full research statement</a>
@@ -153,13 +153,6 @@
       </div>
     </section>
 
-    <figure class="band">
-      <a class="band__link" href="gallery/">
-        <img class="band__img" src="images/gallery/research-celebration-colleagues-2.jpg" width="1600" height="1066" loading="lazy" alt="Nirmal Ghimire standing with three colleagues in a ballroom.">
-      </a>
-      <figcaption>With colleagues at the UNCW Research Celebration, September 2025. <a href="gallery/">See the gallery</a></figcaption>
-    </figure>
-
     <section class="teaching" aria-labelledby="teach">
       <h2 class="section-title section-title--small" id="teach">Teaching and mentoring</h2>
       <p class="teaching__text">I view teaching as the development of students’ capacity to make informed, independent, and defensible decisions. As a teacher educator, I help students connect theoretical knowledge with instructional practice, examine evidence critically, and respond to the linguistic, cultural, and academic diversity of their classrooms.</p>
@@ -186,12 +179,76 @@
       <p class="courses__more">Courses and the full statement are on the <a href="teaching/">Teaching</a> page.</p>
     </section>
 
+    <section class="glimpse" aria-labelledby="gal">
+      <h2 class="section-title section-title--small" id="gal">Gallery</h2>
+      <div class="glimpse__row">
+        <!-- The photos below change in a loop. To add or remove one, edit the list of <li> lines; each needs a 720 by 480 picture in images/home/. -->
+        <div class="glimpse__frame" data-rotate>
+          <a class="glimpse__photo" href="gallery/"><img src="images/home/research-celebration-colleagues-2.jpg" width="300" height="200" alt="Nirmal Ghimire standing with three colleagues in a ballroom."></a>
+          <ul hidden data-rotate-list>
+            <li data-src="images/home/portrait.jpg" data-alt="Portrait of Nirmal Ghimire against a teal backdrop."></li>
+            <li data-src="images/home/aera-2026-backdrop.jpg" data-alt="Nirmal Ghimire with arms outstretched in front of an American Educational Research Association backdrop."></li>
+            <li data-src="images/home/ifsa-lunch-2025-09.jpg" data-alt="Nirmal Ghimire and colleagues seated along a long table in a campus dining hall."></li>
+            <li data-src="images/home/research-celebration-certificate.jpg" data-alt="Nirmal Ghimire in front of a UNCW Research and Innovation backdrop."></li>
+            <li data-src="images/home/ifsa-lunch-2024-11.jpg" data-alt="A large group of colleagues seated along a long table in a campus dining hall."></li>
+            <li data-src="images/home/research-celebration-colleagues-1.jpg" data-alt="Nirmal Ghimire standing with three colleagues at a reception."></li>
+            <li data-src="images/home/ifsa-lunch-2025-03.jpg" data-alt="Colleagues seated along a long table by a window, smiling at the camera."></li>
+            <li data-src="images/home/graduation-ucf.jpg" data-alt="Nirmal Ghimire in doctoral regalia outside a campus building."></li>
+          </ul>
+          <button class="glimpse__toggle" type="button" data-rotate-toggle hidden>Pause photos</button>
+        </div>
+        <div class="glimpse__text">
+          <p>Photos from conferences, campus events, and time with colleagues.</p>
+          <a class="button" href="gallery/">Open the gallery</a>
+        </div>
+      </div>
+    </section>
+
     <footer class="site-footer">
       <span>© 2026 Nirmal Ghimire</span>
       <a href="mailto:ghimire.nirmal.2024@gmail.com">ghimire.nirmal.2024@gmail.com</a>
     </footer>
 
   </main>
+
+  <!-- ============ Side column, below the menu: legal timeline (shown on wide screens only) ============ -->
+  <aside class="rail" aria-labelledby="rail-title">
+    <h2 class="rail__title" id="rail-title">The law behind ESL teaching</h2>
+    <p class="rail__key"><span class="rail__mark rail__mark--statute" aria-hidden="true"></span> Statute <span class="rail__mark rail__mark--case" aria-hidden="true"></span> Court decision</p>
+    <ol class="rail__list">
+      <li class="rail__item rail__item--statute">
+        <span class="rail__year">1964 <span class="rail__kind">Statute</span></span>
+        <a class="rail__name" href="resources/legal-foundations/#title-vi">Title VI, Civil Rights Act</a>
+        <span class="rail__line">No discrimination on the ground of race, color, or national origin in any program receiving federal funds.</span>
+      </li>
+      <li class="rail__item rail__item--case">
+        <span class="rail__year">1974 <span class="rail__kind">Supreme Court</span></span>
+        <a class="rail__name" href="resources/legal-foundations/#lau">Lau v. Nichols</a>
+        <span class="rail__line">Identical treatment is not equal treatment when students cannot understand the language of instruction.</span>
+      </li>
+      <li class="rail__item rail__item--statute">
+        <span class="rail__year">1974 <span class="rail__kind">Statute</span></span>
+        <a class="rail__name" href="resources/legal-foundations/#eeoa">Equal Educational Opportunities Act</a>
+        <span class="rail__line">Schools must take appropriate action to overcome language barriers.</span>
+      </li>
+      <li class="rail__item rail__item--case">
+        <span class="rail__year">1981 <span class="rail__kind">Fifth Circuit</span></span>
+        <a class="rail__name" href="resources/legal-foundations/#castaneda">Castañeda v. Pickard</a>
+        <span class="rail__line">A three-part test for a program: sound theory, adequate resources and staff, and results.</span>
+      </li>
+      <li class="rail__item rail__item--case">
+        <span class="rail__year">1982 <span class="rail__kind">Supreme Court</span></span>
+        <a class="rail__name" href="resources/legal-foundations/#plyler">Plyler v. Doe</a>
+        <span class="rail__line">Schools may not deny a free public education on the basis of immigration status.</span>
+      </li>
+      <li class="rail__item rail__item--statute">
+        <span class="rail__year">2015 <span class="rail__kind">Statute</span></span>
+        <a class="rail__name" href="resources/legal-foundations/#essa">Every Student Succeeds Act</a>
+        <span class="rail__line">Standardized entry and exit procedures, and a yearly English proficiency assessment.</span>
+      </li>
+    </ol>
+    <a class="button rail__more" href="resources/legal-foundations/">See how they fit together</a>
+  </aside>
 </div>
 </body>
 </html>

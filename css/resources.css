@@ -347,7 +347,7 @@
 
 .gallery__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .gallery__bar[hidden] { display: none; }
-.gallery__count { color: var(--slate); font-size: 0.9375rem; min-width: 8.5em; text-align: center; }
+.gallery__count { color: var(--slate); font-size: 0.9375rem; min-width: 7.5em; text-align: center; }
 
 .thumbs { display: flex; gap: 8px; padding: 4px 2px 10px; overflow-x: auto; scrollbar-width: thin; }
 .thumbs[hidden] { display: none; }
@@ -360,7 +360,7 @@
   .gallery.is-live .slide__frame { height: auto; }   /* phones: the frame takes the shape of each photo */
   .gallery.is-live .slide__frame img { max-height: 68vh; }
   .gallery__bar .hint { display: none; }
-  .gallery__bar { justify-content: space-between; }
+  .gallery__bar { gap: 10px 12px; }
   .thumb img { height: 56px; }
 }
 
