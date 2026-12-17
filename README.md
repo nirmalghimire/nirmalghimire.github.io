@@ -23,10 +23,11 @@ Source for Nirmal Ghimire's academic website. Plain HTML, CSS, and a little Java
 | `images/` | Images |
 | `404.html` | Shown for addresses that do not exist |
 | `.nojekyll` | Tells GitHub Pages to publish the files as they are |
+| `CNAME` | The site's custom domain |
 
 ## Status
 
-Moved here from ChatGPT Sites in December 2026. The custom domain is not connected yet. Do not add a `CNAME` file until the DNS records are ready to change.
+Moved here from ChatGPT Sites in December 2026. The `CNAME` file tells GitHub Pages to serve the site at nirmal-ghimire.us; the domain's DNS records are managed in Cloudflare.
 
 ## Updating
 
