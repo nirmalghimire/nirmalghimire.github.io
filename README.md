@@ -7,7 +7,7 @@ Source for Nirmal Ghimire's academic website. Plain HTML, CSS, and a little Java
 | Path | What it is |
 | --- | --- |
 | `index.html` | Homepage |
-| `research/` | Research statement, funded projects, proposals, presentations |
+| `research/` | Research statement, funded projects, presentations |
 | `publications/` | Journal articles, book chapters, preprints, conference paper, dissertation |
 | `teaching/` | Teaching statement, course resources, courses, teaching experience |
 | `blog/` | Blog post list (refreshes from the Blogger feed) |
