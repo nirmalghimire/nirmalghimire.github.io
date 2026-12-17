@@ -7,7 +7,7 @@ Source for Nirmal Ghimire's academic website. Plain HTML, CSS, and a little Java
 | Path | What it is |
 | --- | --- |
 | `index.html` | Homepage |
-| `research/` | Research statement, funded projects, proposals, manuscripts, presentations |
+| `research/` | Research statement, funded projects, proposals, presentations |
 | `publications/` | Journal articles, book chapters, preprints, conference paper, dissertation |
 | `teaching/` | Teaching statement, course resources, courses, teaching experience |
 | `blog/` | Blog post list (refreshes from the Blogger feed) |
@@ -32,7 +32,7 @@ Moved here from ChatGPT Sites in December 2026. The `CNAME` file tells GitHub Pa
 ## Updating
 
 - **New publication:** add an `<li class="entry">` block to `publications/index.html`, and a `<li class="work__item">` block to the homepage "Recent work" list in `index.html`.
-- **New grant, talk, or manuscript:** edit the lists in `research/index.html`.
+- **New grant or talk:** edit the lists in `research/index.html`.
 - **Courses:** `teaching/index.html` and the course list in `index.html`.
 - **Blog posts:** nothing to do. The homepage and blog page read the Blogger feed. The lists written in the pages are the fallback.
 - **Newspaper columns:** `newspaper/index.html`.
