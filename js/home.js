@@ -1,0 +1,138 @@
+/* Nirmal Ghimire — homepage behavior
+   1. Filter buttons for the "Recent work" list.
+   2. Optional: show the newest posts from the Blogger feed in place of the blog items written in the page.
+   The page is complete without this file; it only adds the two behaviors above. */
+
+(function () {
+  'use strict';
+
+  var list = document.querySelector('[data-work-list]');
+  var filterGroup = document.querySelector('.filters');
+  var status = document.querySelector('[data-work-status]');
+  if (!list || !filterGroup) return;
+
+  var buttons = Array.prototype.slice.call(filterGroup.querySelectorAll('button[data-filter]'));
+  var current = 'all';
+
+  function items() {
+    return Array.prototype.slice.call(list.querySelectorAll('.work__item'));
+  }
+
+  // Show the items that match the chosen filter and set the first one shown as the lead item.
+  function applyFilter(announce) {
+    var shown = 0;
+    items().forEach(function (item) {
+      var match = current === 'all' || item.getAttribute('data-kind') === current;
+      item.hidden = !match;
+      item.classList.toggle('is-lead', match && shown === 0);
+      if (match) shown += 1;
+    });
+    buttons.forEach(function (button) {
+      button.setAttribute('aria-pressed', button.getAttribute('data-filter') === current ? 'true' : 'false');
+    });
+    if (announce && status) {
+      status.textContent = 'Showing ' + shown + (shown === 1 ? ' item' : ' items');
+    }
+  }
+
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      current = button.getAttribute('data-filter');
+      applyFilter(true);
+    });
+  });
+
+  filterGroup.hidden = false;
+  applyFilter(false);
+
+  /* ---------- Newest blog posts from Blogger ---------- */
+
+  var feedUrl = list.getAttribute('data-blog-feed');
+  if (!feedUrl) return;
+
+  var blogHost = feedUrl.replace(/^https?:\/\//, '').split('/')[0];
+  var wanted = parseInt(list.getAttribute('data-blog-count'), 10) || 2;
+
+  // Compare addresses without "http://" or "https://" and without a trailing slash.
+  function bare(url) {
+    return String(url || '').replace(/^https?:\/\//, '').replace(/\/$/, '');
+  }
+
+  function formatDate(iso) {
+    var date = new Date(iso);
+    if (isNaN(date.getTime())) return '';
+    return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+  }
+
+  function buildItem(post) {
+    var li = document.createElement('li');
+    li.className = 'work__item';
+    li.setAttribute('data-kind', 'blog');
+
+    var meta = document.createElement('div');
+    meta.className = 'work__meta';
+    meta.appendChild(document.createTextNode(post.date));
+    meta.appendChild(document.createElement('br'));
+    var label = document.createElement('i');
+    label.textContent = 'Blog';
+    meta.appendChild(label);
+
+    var body = document.createElement('div');
+    body.className = 'work__body';
+    var title = document.createElement('a');
+    title.className = 'work__title';
+    title.href = post.url;
+    title.textContent = post.title;
+    var venue = document.createElement('span');
+    venue.className = 'work__venue';
+    venue.textContent = 'Blog post';
+    body.appendChild(title);
+    body.appendChild(venue);
+
+    li.appendChild(meta);
+    li.appendChild(body);
+    return li;
+  }
+
+  var callbackName = 'ngBlogFeed' + Date.now();
+
+  window[callbackName] = function (data) {
+    try {
+      var entries = (data && data.feed && data.feed.entry) || [];
+
+      // Posts already shown as the "plain-language version" of an article are not repeated.
+      var paired = Array.prototype.map.call(list.querySelectorAll('.work__pair a'), function (a) {
+        return bare(a.getAttribute('href'));
+      });
+
+      var posts = [];
+      entries.forEach(function (entry) {
+        if (posts.length >= wanted) return;
+        var link = (entry.link || []).filter(function (l) { return l.rel === 'alternate'; })[0];
+        var url = link && link.href;
+        var title = entry.title && entry.title.$t;
+        var date = formatDate(entry.published && entry.published.$t);
+        if (!url || !title || !date) return;
+        if (bare(url).split('/')[0] !== blogHost) return;      // only links to the blog itself
+        if (paired.indexOf(bare(url)) !== -1) return;
+        posts.push({ url: url.replace(/^http:\/\//, 'https://'), title: title, date: date });
+      });
+
+      var existing = Array.prototype.slice.call(list.querySelectorAll('.work__item[data-kind="blog"]'));
+      if (!posts.length || !existing.length) return;           // keep the page as written
+
+      var anchor = existing[0];
+      posts.forEach(function (post) { list.insertBefore(buildItem(post), anchor); });
+      existing.forEach(function (item) { list.removeChild(item); });
+      applyFilter(false);
+    } finally {
+      delete window[callbackName];
+    }
+  };
+
+  var script = document.createElement('script');
+  script.src = feedUrl + '?alt=json-in-script&max-results=10&callback=' + callbackName;
+  script.async = true;
+  script.onerror = function () { delete window[callbackName]; };   // feed unreachable: keep the page as written
+  document.head.appendChild(script);
+})();
